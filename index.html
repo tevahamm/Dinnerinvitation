@@ -7,7 +7,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   body {
     min-height: 100vh;
     background: #fce4ec;
@@ -18,23 +17,12 @@
     overflow: hidden;
     position: relative;
   }
-
-  .hearts-bg {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .heart-float {
-    position: absolute;
-    opacity: 0.12;
-    animation: floatUp linear infinite;
-  }
+  .hearts-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .heart-float { position: absolute; opacity: 0.12; animation: floatUp linear infinite; }
   @keyframes floatUp {
     0%   { transform: translateY(110vh) rotate(0deg); opacity: 0.12; }
     100% { transform: translateY(-120px) rotate(25deg); opacity: 0; }
   }
-
   .card {
     background: white;
     border-radius: 32px;
@@ -51,26 +39,13 @@
     from { transform: scale(0.8); opacity: 0; }
     to   { transform: scale(1);   opacity: 1; }
   }
-
-  .cat {
-    width: 110px;
-    height: 110px;
-    margin: 0 auto 28px;
-    animation: bounce 2.2s ease-in-out infinite;
-  }
+  .cat { width: 110px; height: 110px; margin: 0 auto 28px; animation: bounce 2.2s ease-in-out infinite; }
   @keyframes bounce {
     0%, 100% { transform: translateY(0); }
     50%       { transform: translateY(-8px); }
   }
-
-  h1 {
-    font-size: 1.7rem;
-    font-weight: 900;
-    color: #1a1a2e;
-    margin-bottom: 36px;
-    line-height: 1.3;
-  }
-
+  h1 { font-size: 1.7rem; font-weight: 900; color: #1a1a2e; margin-bottom: 36px; line-height: 1.3; }
+ 
   .buttons-wrapper {
     position: relative;
     height: 90px;
@@ -79,7 +54,7 @@
     justify-content: space-between;
     padding: 0 20px;
   }
-
+ 
   #yes-btn {
     background: #e91e63;
     color: white;
@@ -90,14 +65,13 @@
     font-weight: 800;
     font-family: 'Nunito', sans-serif;
     cursor: pointer;
-    transition: transform 0.15s, background 0.15s, padding 0.3s ease, font-size 0.3s ease;
     box-shadow: 0 6px 20px rgba(233, 30, 99, 0.35);
     position: relative;
     z-index: 2;
+    white-space: nowrap;
   }
-  #yes-btn:hover { background: #c2185b; transform: scale(1.07); }
-
-
+  #yes-btn:hover { background: #c2185b; }
+ 
   #no-btn {
     background: #f0f0f0;
     color: #888;
@@ -109,55 +83,33 @@
     font-family: 'Nunito', sans-serif;
     cursor: pointer;
     position: relative;
-    transition: font-size 0.2s, opacity 0.3s;
     white-space: nowrap;
     z-index: 2;
   }
-
-  .hint {
-    margin-top: 20px;
-    font-size: 0.78rem;
-    color: #bbb;
-    font-style: italic;
-  }
-
-  /* Success */
-  #success-screen {
+ 
+  .hint { margin-top: 20px; font-size: 0.78rem; color: #bbb; font-style: italic; }
+ 
+  /* Tease message */
+  #tease-msg {
     display: none;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-  }
-  #success-screen.show {
-    display: flex;
-    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  #success-screen h2 {
-    font-size: 2.2rem;
-    font-weight: 900;
-    color: #e91e63;
-  }
-  #success-screen p {
+    margin-top: 16px;
     font-size: 1rem;
-    color: #aaa;
-    font-weight: 600;
+    font-weight: 800;
+    color: #e91e63;
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  #ryan-gif {
-    width: 100%;
-    max-width: 340px;
-    border-radius: 16px;
-    margin-top: 8px;
-    box-shadow: 0 8px 30px rgba(233,30,99,0.2);
-  }
-
-  /* Confetti */
+  #tease-msg.show { display: block; }
+ 
+  /* Success */
+  #success-screen { display: none; flex-direction: column; align-items: center; gap: 14px; }
+  #success-screen.show { display: flex; animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  #success-screen h2 { font-size: 2.2rem; font-weight: 900; color: #e91e63; }
+  #success-screen p { font-size: 1rem; color: #aaa; font-weight: 600; }
+  #ryan-gif { width: 100%; max-width: 340px; border-radius: 16px; margin-top: 8px; box-shadow: 0 8px 30px rgba(233,30,99,0.2); }
+ 
   .confetti-piece {
-    position: fixed;
-    top: -10px;
-    border-radius: 2px;
-    animation: confettiFall linear forwards;
-    z-index: 999;
-    pointer-events: none;
+    position: fixed; top: -10px; border-radius: 2px;
+    animation: confettiFall linear forwards; z-index: 999; pointer-events: none;
   }
   @keyframes confettiFall {
     0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
@@ -166,12 +118,10 @@
 </style>
 </head>
 <body>
-
+ 
 <div class="hearts-bg" id="hearts-bg"></div>
-
+ 
 <div class="card" id="card">
-
-  <!-- Question screen -->
   <div id="question-screen">
     <div class="cat">
       <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -194,17 +144,18 @@
         <path d="M68,22 C68,19 71,17 73,19 C75,17 78,19 78,22 C78,25 73,29 73,29 C73,29 68,25 68,22 Z" fill="#e91e63"/>
       </svg>
     </div>
-
+ 
     <h1>Jalila, would you like to<br>have dinner with me? 🍽️</h1>
-
+ 
     <div class="buttons-wrapper" id="buttons-wrapper">
-      <button id="yes-btn" onclick="onYes()">Yes 😉</button>
-      <button id="no-btn" onmouseover="runAway()" ontouchstart="runAway()">No</button>
+      <button id="yes-btn" onmouseover="yesRunAway()" ontouchstart="yesRunAway()" onclick="onYes()">Yes 😉</button>
+      <button id="no-btn" onmouseover="noRunAway()" ontouchstart="noRunAway()">No</button>
     </div>
-
+ 
     <p class="hint">"No" seems a bit shy 🐾</p>
+    <p id="tease-msg">ah ouais tu veux hein 😏</p>
   </div>
-
+ 
   <!-- Success screen -->
   <div id="success-screen">
     <div style="font-size:3rem">🎉</div>
@@ -215,9 +166,8 @@
       alt="Jonah Hill YAY celebrating"
     />
   </div>
-
 </div>
-
+ 
 <script>
   // Floating hearts
   const bg = document.getElementById('hearts-bg');
@@ -232,44 +182,71 @@
     h.style.animationDelay = (Math.random() * 8) + 's';
     bg.appendChild(h);
   }
-
-  let noCount = 0;
+ 
   const noBtn  = document.getElementById('no-btn');
   const yesBtn = document.getElementById('yes-btn');
-
-  function runAway() {
-    noCount++;
-    const cardEl = document.getElementById('card');
-    const cRect  = cardEl.getBoundingClientRect();
-    const bW = noBtn.offsetWidth;
-    const bH = noBtn.offsetHeight;
-
-    noBtn.style.position = 'fixed';
-    noBtn.style.transform = 'none';
-    noBtn.style.width = 'auto';
-    noBtn.style.maxWidth = 'fit-content';
-
+  const teaseMsg = document.getElementById('tease-msg');
+ 
+  // Yes button state: 0 = first hover (runs away), 1 = second hover (shows tease, runs away), 2 = stays put
+  let yesState = 0;
+  let yesMoved = false;
+ 
+  function getRandomPos(btn, avoidBtn) {
+    const bW = btn.offsetWidth;
+    const bH = btn.offsetHeight || 50;
+    const margin = 20;
     let nx, ny;
-    for (let t = 0; t < 15; t++) {
-      nx = cRect.left + 20 + Math.random() * (cRect.width  - bW - 40);
-      ny = cRect.top  + 20 + Math.random() * (cRect.height - bH - 40);
-      const yRect = yesBtn.getBoundingClientRect();
-      const yesCx = yRect.left + yRect.width  / 2;
-      const yesCy = yRect.top  + yRect.height / 2;
-      if (Math.hypot(nx + bW/2 - yesCx, ny + bH/2 - yesCy) > 100) break;
+    for (let t = 0; t < 20; t++) {
+      nx = margin + Math.random() * (window.innerWidth  - bW - margin * 2);
+      ny = margin + Math.random() * (window.innerHeight - bH - margin * 2);
+      if (avoidBtn) {
+        const aRect = avoidBtn.getBoundingClientRect();
+        const aCx = aRect.left + aRect.width  / 2;
+        const aCy = aRect.top  + aRect.height / 2;
+        if (Math.hypot(nx + bW/2 - aCx, ny + bH/2 - aCy) > 120) break;
+      } else break;
     }
-    noBtn.style.left = nx + 'px';
-    noBtn.style.top  = ny + 'px';
-
-
+    return { nx, ny };
   }
-
+ 
+  function moveBtn(btn, avoidBtn) {
+    const { nx, ny } = getRandomPos(btn, avoidBtn);
+    btn.style.position = 'fixed';
+    btn.style.transform = 'none';
+    btn.style.width = 'auto';
+    btn.style.maxWidth = 'fit-content';
+    btn.style.left = nx + 'px';
+    btn.style.top  = ny + 'px';
+  }
+ 
+  function yesRunAway() {
+    if (yesState === 0) {
+      // First hover: run away, change label
+      yesState = 1;
+      moveBtn(yesBtn, noBtn);
+      yesBtn.textContent = 'Oui, ici 😉';
+    } else if (yesState === 1) {
+      // Second hover: show tease message, run away again
+      yesState = 2;
+      moveBtn(yesBtn, noBtn);
+      teaseMsg.classList.add('show');
+      // After this, yes button stays put on next hover
+      yesBtn.onmouseover = null;
+      yesBtn.ontouchstart = null;
+    }
+  }
+ 
+  function noRunAway() {
+    moveBtn(noBtn, yesBtn);
+  }
+ 
   function onYes() {
+    if (yesState < 2) return; // Can't click until phase 2
     document.getElementById('question-screen').style.display = 'none';
     document.getElementById('success-screen').classList.add('show');
     launchConfetti();
   }
-
+ 
   function launchConfetti() {
     const colors = ['#e91e63','#f48fb1','#ff80ab','#fce4ec','#ff4081','#c51162','#ffb6c1','#fff'];
     for (let i = 0; i < 100; i++) {
@@ -290,3 +267,4 @@
 </script>
 </body>
 </html>
+ 
